@@ -39,13 +39,14 @@
         `${en ? 'Quantity' : 'Cantidad'}: ${data.get('cantidad') || '—'}`,
         `${en ? 'Delivery city' : 'Ciudad de entrega'}: ${data.get('ciudad')}`,
         '', data.get('mensaje') || ''];
-      const destination = `https://wa.me/528120288728?text=${encodeURIComponent(lines.join('\n'))}`;
+      const destination = new URL(form.action);
+      destination.searchParams.set('text', lines.join('\n'));
       const status = document.querySelector('#form-status');
       status.replaceChildren();
-      const link = document.createElement('a'); link.href = destination; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      const link = document.createElement('a'); link.href = destination.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
       link.textContent = en ? 'Open your prepared request in WhatsApp' : 'Abrir tu solicitud preparada en WhatsApp';
       status.append(document.createTextNode(en ? 'Your request is prepared. Send it from WhatsApp: ' : 'Tu solicitud está preparada. Envíala desde WhatsApp: '),link);
-      const popup = window.open(destination, '_blank', 'noopener,noreferrer');
+      const popup = window.open(destination.href, '_blank', 'noopener,noreferrer');
       if (popup) popup.opener = null;
       // Preparing a draft is not a confirmed lead or a message sent.
       window.dataLayer = window.dataLayer || [];

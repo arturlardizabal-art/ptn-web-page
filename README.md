@@ -42,9 +42,9 @@ Inglés: equivalentes reales bajo `/en/`, con nombres de rutas en inglés. Son 3
 
 ## Contacto y medición
 
-Los CTA del servicio llevan a `/contacto/?servicio=<slug>` y precargan el servicio. El formulario prepara un borrador de WhatsApp, que el visitante debe revisar y enviar. No hay backend ni correo enviado automáticamente. Los contactos directos siguen disponibles sin JavaScript; el botón para preparar el formulario requiere JavaScript.
+Los CTA del servicio llevan a `/contacto/?servicio=<slug>` y precargan el servicio. El formulario prepara un borrador de WhatsApp, que el visitante debe revisar y enviar. No hay backend ni correo enviado automáticamente. El número de contacto es +52 831 133 1203. Todos los enlaces del número y botones de WhatsApp abren https://wa.me/528311331203; el formulario usa ese mismo destino definido en `content/site.json`. Los contactos directos siguen disponibles sin JavaScript; el botón para preparar el formulario requiere JavaScript.
 
-Los eventos `quote_click`, `whatsapp_click`, `phone_click`, `email_click` y `quote_draft_prepared` se agregan a `dataLayer` con servicio, idioma y página. No incluyen los datos del formulario y no se consideran un lead confirmado. Para medir tráfico hace falta conectar una propiedad real de analítica; no se agregó un identificador ficticio.
+Los eventos `quote_click`, `whatsapp_click`, `email_click` y `quote_draft_prepared` se agregan a `dataLayer` con servicio, idioma y página. No incluyen los datos del formulario y no se consideran un lead confirmado. Para medir tráfico hace falta conectar una propiedad real de analítica; no se agregó un identificador ficticio.
 
 ## Revisión SEO/GEO
 
